@@ -1,127 +1,169 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[Your Name] — Technical Lead Engineer</title>
+<title>Jahiruddin Saiyed — Technical Lead Engineer</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='%23FBBF24' font-family='serif'>J</text></svg>">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --navy:#0F172A;--navy-light:#1E293B;--navy-mid:#334155;
-  --gold:#FBBF24;--gold-dim:rgba(251,191,36,0.15);--gold-glow:rgba(251,191,36,0.3);
-  --white:#F8FAFC;--white-pure:#FFFFFF;--gray:#94A3B8;--gray-light:#CBD5E1;
-  --blue:#3B82F6;--green:#22C55E;
+
+/* ── LIGHT THEME (default) ── */
+:root,[data-theme="light"]{
+  --bg:#FFFFFF;--bg-alt:#F8FAFC;--bg-card:#FFFFFF;
+  --text:#0F172A;--text-secondary:#475569;--text-muted:#94A3B8;
+  --accent:#2563EB;--accent-dim:rgba(37,99,235,0.1);--accent-glow:rgba(37,99,235,0.2);
+  --gold:#D97706;--gold-dim:rgba(217,119,6,0.1);--gold-glow:rgba(217,119,6,0.2);
+  --border:rgba(15,23,42,0.08);--border-hover:rgba(37,99,235,0.3);
+  --tag-bg:rgba(37,99,235,0.06);--tag-border:rgba(37,99,235,0.12);--tag-text:#475569;
+  --tag-hover-bg:rgba(37,99,235,0.12);--tag-hover-text:#1E40AF;
+  --timeline-tag-bg:rgba(37,99,235,0.06);--timeline-tag-border:rgba(37,99,235,0.15);--timeline-tag-text:#2563EB;
+  --hero-overlay:linear-gradient(135deg,rgba(255,255,255,0.95),rgba(248,250,252,0.85));
+  --nav-bg:rgba(255,255,255,0.85);--nav-scrolled-border:rgba(37,99,235,0.08);
+  --particle-color:37,99,235;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06);--shadow-md:0 8px 24px rgba(0,0,0,0.06);--shadow-lg:0 12px 40px rgba(0,0,0,0.08);
+  --btn-primary-bg:#2563EB;--btn-primary-text:#FFFFFF;--btn-primary-hover:#1D4ED8;
+  --btn-outline-text:#2563EB;--btn-outline-border:#2563EB;
+  --cert-icon-bg:rgba(217,119,6,0.1);--cert-icon-stroke:#D97706;
+  --project-bg:rgba(37,99,235,0.03);--project-border:rgba(37,99,235,0.1);
+  --bullet-dot:rgba(37,99,235,0.3);
+  --mobile-nav-bg:rgba(255,255,255,0.98);
   --font-display:'Playfair Display',Georgia,serif;
   --font-body:'Inter',system-ui,-apple-system,sans-serif;
   --font-mono:'JetBrains Mono','Fira Code',monospace;
 }
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── DARK THEME ── */
+[data-theme="dark"]{
+  --bg:#0F172A;--bg-alt:#1E293B;--bg-card:#1E293B;
+  --text:#F8FAFC;--text-secondary:#CBD5E1;--text-muted:#94A3B8;
+  --accent:#FBBF24;--accent-dim:rgba(251,191,36,0.15);--accent-glow:rgba(251,191,36,0.3);
+  --gold:#FBBF24;--gold-dim:rgba(251,191,36,0.15);--gold-glow:rgba(251,191,36,0.3);
+  --border:rgba(148,163,184,0.1);--border-hover:rgba(251,191,36,0.3);
+  --tag-bg:rgba(251,191,36,0.06);--tag-border:rgba(251,191,36,0.12);--tag-text:#CBD5E1;
+  --tag-hover-bg:rgba(251,191,36,0.12);--tag-hover-text:#FFFFFF;
+  --timeline-tag-bg:rgba(59,130,246,0.08);--timeline-tag-border:rgba(59,130,246,0.15);--timeline-tag-text:#3B82F6;
+  --hero-overlay:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(15,23,42,0.7));
+  --nav-bg:rgba(15,23,42,0.85);--nav-scrolled-border:rgba(251,191,36,0.1);
+  --particle-color:251,191,36;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.2);--shadow-md:0 8px 24px rgba(0,0,0,0.3);--shadow-lg:0 12px 40px rgba(0,0,0,0.4);
+  --btn-primary-bg:#FBBF24;--btn-primary-text:#0F172A;--btn-primary-hover:#FFFFFF;
+  --btn-outline-text:#FBBF24;--btn-outline-border:#FBBF24;
+  --cert-icon-bg:rgba(251,191,36,0.15);--cert-icon-stroke:#FBBF24;
+  --project-bg:rgba(251,191,36,0.04);--project-border:rgba(251,191,36,0.1);
+  --bullet-dot:rgba(251,191,36,0.3);
+  --mobile-nav-bg:rgba(15,23,42,0.98);
+}
 
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--navy);color:var(--white);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
-a{color:var(--gold);text-decoration:none;transition:color .2s}
-a:hover{color:var(--white)}
-::selection{background:var(--gold);color:var(--navy)}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:var(--text)}
+::selection{background:var(--accent);color:var(--bg)}
 
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:all .3s}
-.nav.scrolled{background:rgba(15,23,42,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(251,191,36,0.1)}
+.nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--nav-scrolled-border)}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--gold);letter-spacing:-0.5px}
-.nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{color:var(--gray);font-size:14px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;transition:color .2s}
-.nav-links a:hover,.nav-links a.active{color:var(--gold)}
-.nav-toggle{display:none;background:none;border:none;color:var(--gold);font-size:24px;cursor:pointer}
+.nav-logo{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--accent);letter-spacing:-0.5px}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{color:var(--text-muted);font-size:14px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-toggle{display:none;background:none;border:none;color:var(--accent);font-size:24px;cursor:pointer}
+
+/* THEME TOGGLE */
+.theme-toggle{background:none;border:2px solid var(--border);border-radius:999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;color:var(--text-muted);font-size:20px}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:rotate(15deg)}
 
 /* HERO */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
 .hero-canvas{position:absolute;inset:0;z-index:0}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(15,23,42,0.7));z-index:1}
+.hero-overlay{position:absolute;inset:0;background:var(--hero-overlay);z-index:1}
 .hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:120px 24px 80px}
-.hero-label{font-size:14px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;animation:fadeUp .8s .3s forwards}
-.hero-title{font-family:var(--font-display);font-size:clamp(36px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:24px;color:var(--white-pure)}
-.hero-title .typing-text{border-right:3px solid var(--gold);padding-right:4px}
-.hero-title .gold{color:var(--gold)}
-.hero-subtitle{font-size:clamp(16px,2vw,20px);color:var(--gray);max-width:600px;line-height:1.8;margin-bottom:40px;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-label{font-size:14px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero-title{font-family:var(--font-display);font-size:clamp(36px,6vw,72px);font-weight:700;line-height:1.1;margin-bottom:24px;color:var(--text)}
+.hero-title .typing-text{border-right:3px solid var(--accent);padding-right:4px}
+.hero-title .accent{color:var(--accent)}
+.hero-subtitle{font-size:clamp(16px,2vw,20px);color:var(--text-secondary);max-width:600px;line-height:1.8;margin-bottom:40px;opacity:0;animation:fadeUp .8s .6s forwards}
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;transition:all .3s;border:none}
-.btn-primary{background:var(--gold);color:var(--navy);box-shadow:0 0 30px var(--gold-dim)}
-.btn-primary:hover{background:var(--white-pure);color:var(--navy);box-shadow:0 0 40px rgba(251,191,36,0.2);transform:translateY(-2px)}
-.btn-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
-.btn-outline:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
-.hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(148,163,184,0.15);opacity:0;animation:fadeUp .8s 1.2s forwards}
-.stat-number{font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--gold)}
-.stat-label{font-size:13px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-text);box-shadow:0 0 30px var(--accent-dim)}
+.btn-primary:hover{background:var(--btn-primary-hover);color:var(--bg);box-shadow:0 0 40px var(--accent-glow);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--btn-outline-text);border:1.5px solid var(--btn-outline-border)}
+.btn-outline:hover{background:var(--accent);color:var(--bg);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid var(--border);opacity:0;animation:fadeUp .8s 1.2s forwards}
+.stat-number{font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--accent)}
+.stat-label{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
 
 /* SECTIONS */
 section{padding:100px 24px}
 .section-inner{max-width:1200px;margin:0 auto}
-.section-label{font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.section-title{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--white-pure);margin-bottom:16px}
-.section-subtitle{font-size:18px;color:var(--gray);max-width:600px;margin-bottom:48px;line-height:1.8}
+.section-label{font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--text);margin-bottom:16px}
+.section-subtitle{font-size:18px;color:var(--text-muted);max-width:600px;margin-bottom:48px;line-height:1.8}
 
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.about-text p{color:var(--gray-light);margin-bottom:20px;line-height:1.9;font-size:16px}
-.about-text p strong{color:var(--white-pure)}
+.about-text p{color:var(--text-secondary);margin-bottom:20px;line-height:1.9;font-size:16px}
+.about-text p strong{color:var(--text)}
 .about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.highlight-card{background:var(--navy-light);border:1px solid rgba(148,163,184,0.1);border-radius:16px;padding:28px;transition:all .3s}
-.highlight-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+.highlight-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s;box-shadow:var(--shadow-sm)}
+.highlight-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .highlight-icon{font-size:28px;margin-bottom:12px}
-.highlight-title{font-size:16px;font-weight:600;color:var(--white-pure);margin-bottom:6px}
-.highlight-desc{font-size:14px;color:var(--gray)}
+.highlight-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px}
+.highlight-desc{font-size:14px;color:var(--text-muted)}
 
 /* SKILLS */
-.skills-section{background:var(--navy-light)}
+.skills-section{background:var(--bg-alt);transition:background .4s}
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
-.skill-category{background:var(--navy);border:1px solid rgba(148,163,184,0.08);border-radius:16px;padding:32px;transition:all .3s}
-.skill-category:hover{border-color:rgba(251,191,36,0.3);box-shadow:0 8px 32px rgba(0,0,0,0.2)}
-.skill-category-title{font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:8px}
-.skill-category-title::before{content:'';width:20px;height:2px;background:var(--gold);display:inline-block}
+.skill-category{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px;transition:all .3s;box-shadow:var(--shadow-sm)}
+.skill-category:hover{border-color:var(--border-hover);box-shadow:var(--shadow-md)}
+.skill-category-title{font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.skill-category-title::before{content:'';width:20px;height:2px;background:var(--accent);display:inline-block}
 .skill-tags{display:flex;flex-wrap:wrap;gap:8px}
-.skill-tag{padding:8px 16px;background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.12);border-radius:999px;font-size:13px;color:var(--gray-light);transition:all .3s;cursor:default}
-.skill-tag:hover{background:rgba(251,191,36,0.12);border-color:var(--gold);color:var(--white-pure);box-shadow:0 0 16px var(--gold-dim)}
+.skill-tag{padding:8px 16px;background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:999px;font-size:13px;color:var(--tag-text);transition:all .3s;cursor:default}
+.skill-tag:hover{background:var(--tag-hover-bg);border-color:var(--accent);color:var(--tag-hover-text);box-shadow:0 0 16px var(--accent-dim)}
 
 /* EXPERIENCE TIMELINE */
 .timeline{position:relative;padding-left:48px}
-.timeline::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(251,191,36,0.1))}
+.timeline::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),transparent)}
 .timeline-item{position:relative;margin-bottom:56px}
-.timeline-dot{position:absolute;left:-38px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--navy);border:3px solid var(--gold);box-shadow:0 0 16px var(--gold-dim);transition:all .3s}
-.timeline-item:hover .timeline-dot{background:var(--gold);box-shadow:0 0 24px var(--gold-glow)}
+.timeline-dot{position:absolute;left:-38px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 16px var(--accent-dim);transition:all .3s}
+.timeline-item:hover .timeline-dot{background:var(--accent);box-shadow:0 0 24px var(--accent-glow)}
 .timeline-header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.timeline-role{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--white-pure)}
-.timeline-company{font-size:16px;color:var(--gold)}
-.timeline-meta{font-size:13px;color:var(--gray);font-family:var(--font-mono);letter-spacing:0.5px;margin-bottom:12px}
-.timeline-desc{font-size:15px;color:var(--gray-light);margin-bottom:12px;line-height:1.8}
+.timeline-role{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--text)}
+.timeline-company{font-size:16px;color:var(--accent)}
+.timeline-meta{font-size:13px;color:var(--text-muted);font-family:var(--font-mono);letter-spacing:0.5px;margin-bottom:12px}
+.timeline-desc{font-size:15px;color:var(--text-secondary);margin-bottom:12px;line-height:1.8}
 .timeline-tags{display:flex;flex-wrap:wrap;gap:6px}
-.timeline-tag{padding:4px 12px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);border-radius:999px;font-size:12px;color:var(--blue);font-family:var(--font-mono)}
-.timeline-project{margin-top:16px;padding:20px;background:rgba(251,191,36,0.04);border:1px solid rgba(251,191,36,0.1);border-radius:12px}
-.timeline-project-title{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
-.timeline-project-desc{font-size:14px;color:var(--gray-light);line-height:1.7}
+.timeline-tag{padding:4px 12px;background:var(--timeline-tag-bg);border:1px solid var(--timeline-tag-border);border-radius:999px;font-size:12px;color:var(--timeline-tag-text);font-family:var(--font-mono)}
+.timeline-project{margin-top:16px;padding:20px;background:var(--project-bg);border:1px solid var(--project-border);border-radius:12px}
+.timeline-project-title{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.timeline-project-desc{font-size:14px;color:var(--text-secondary);line-height:1.7}
 .timeline-bullets{list-style:none;margin-top:8px}
-.timeline-bullets li{position:relative;padding-left:20px;font-size:14px;color:var(--gray-light);line-height:1.8;margin-bottom:4px}
-.timeline-bullets li::before{content:'';position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:rgba(251,191,36,0.3)}
+.timeline-bullets li{position:relative;padding-left:20px;font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:4px}
+.timeline-bullets li::before{content:'';position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--bullet-dot)}
 
 /* CERTIFICATIONS */
 .certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.cert-card{display:flex;align-items:center;gap:16px;padding:24px;background:var(--navy-light);border:1px solid rgba(148,163,184,0.08);border-radius:12px;transition:all .3s}
-.cert-card:hover{border-color:var(--gold);transform:translateX(8px)}
-.cert-icon{width:44px;height:44px;border-radius:12px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.cert-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cert-name{font-size:15px;font-weight:500;color:var(--white-pure)}
-.cert-issuer{font-size:13px;color:var(--gray);margin-top:2px}
+.cert-card{display:flex;align-items:center;gap:16px;padding:24px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;transition:all .3s;box-shadow:var(--shadow-sm)}
+.cert-card:hover{border-color:var(--accent);transform:translateX(8px)}
+.cert-icon{width:44px;height:44px;border-radius:12px;background:var(--cert-icon-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cert-icon svg{width:22px;height:22px;stroke:var(--cert-icon-stroke);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cert-name{font-size:15px;font-weight:500;color:var(--text)}
+.cert-issuer{font-size:13px;color:var(--text-muted);margin-top:2px}
 
 /* CONTACT */
-.contact-section{background:var(--navy-light);text-align:center}
+.contact-section{background:var(--bg-alt);text-align:center;transition:background .4s}
 .contact-links{display:flex;justify-content:center;gap:24px;margin-top:32px;flex-wrap:wrap}
-.contact-link{display:flex;align-items:center;gap:10px;padding:16px 28px;background:var(--navy);border:1px solid rgba(148,163,184,0.1);border-radius:12px;color:var(--gray-light);font-size:15px;transition:all .3s}
-.contact-link:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.contact-link{display:flex;align-items:center;gap:10px;padding:16px 28px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;color:var(--text-secondary);font-size:15px;transition:all .3s;box-shadow:var(--shadow-sm)}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .contact-link svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* FOOTER */
-.footer{padding:32px 24px;text-align:center;border-top:1px solid rgba(148,163,184,0.08)}
-.footer p{font-size:13px;color:var(--gray)}
+.footer{padding:32px 24px;text-align:center;border-top:1px solid var(--border)}
+.footer p{font-size:13px;color:var(--text-muted)}
 
 /* ANIMATIONS */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
@@ -132,7 +174,7 @@ section{padding:100px 24px}
 
 /* RESPONSIVE */
 @media(max-width:768px){
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(15,23,42,0.98);backdrop-filter:blur(20px);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid rgba(251,191,36,0.1)}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--mobile-nav-bg);backdrop-filter:blur(20px);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--nav-scrolled-border)}
   .nav-links.open{display:flex}
   .nav-toggle{display:block}
   .hero-stats{flex-direction:column;gap:24px}
@@ -146,15 +188,15 @@ section{padding:100px 24px}
 
 /* PRINT */
 @media print{
-  body{background:#fff;color:#000}
-  .nav,.hero-canvas,.hero-overlay,.btn,.contact-section,.footer{display:none}
+  body{background:#fff!important;color:#000!important}
+  .nav,.hero-canvas,.hero-overlay,.btn,.contact-section,.footer,.theme-toggle{display:none}
   .hero{min-height:auto;padding:20px 0}
   .hero-content{padding:20px 0}
-  .hero-title,.hero-title .gold,.section-title,.timeline-role{color:#000!important}
+  .hero-title,.section-title,.timeline-role{color:#000!important}
   .hero-subtitle,.about-text p,.section-subtitle,.timeline-desc{color:#333!important}
   .hero-label,.section-label,.skill-category-title,.timeline-company{color:#666!important}
   section{padding:20px 0}
-  .skills-section{background:#fff}
+  .skills-section,.contact-section{background:#fff!important}
   .skill-tag{background:#f0f0f0;border-color:#ccc;color:#333}
   .timeline::before{background:#ccc}
   .timeline-dot{border-color:#666;background:#fff}
@@ -174,7 +216,7 @@ section{padding:100px 24px}
 <!-- NAV -->
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#" class="nav-logo">[YN]</a>
+    <a href="#" class="nav-logo">Jahiruddin Saiyed</a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
@@ -182,6 +224,7 @@ section{padding:100px 24px}
       <li><a href="#experience">Experience</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">&#9790;</button></li>
     </ul>
   </div>
 </nav>
@@ -193,13 +236,13 @@ section{padding:100px 24px}
   <div class="hero-content">
     <div class="hero-label">Technical Lead Engineer</div>
     <h1 class="hero-title">
-      Building <span class="gold typing-text" id="typingText"></span><br>
+      Building <span class="accent typing-text" id="typingText"></span><br>
       at Scale
     </h1>
     <p class="hero-subtitle">14+ years architecting enterprise systems, leading engineering teams, and driving AI innovation across healthcare, travel, and fintech.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn btn-primary">Get in Touch</a>
-      <a href="#" class="btn btn-outline" onclick="alert('Add your resume PDF link here')">Download Resume</a>
+      <a href="https://drive.google.com/file/d/1G3FZK3uQhPi6t6AdnidO-BeS9kicAEJN/view?usp=sharing" class="btn btn-outline">Download Resume</a>
     </div>
     <div class="hero-stats">
       <div><div class="stat-number">14+</div><div class="stat-label">Years Experience</div></div>
@@ -224,26 +267,10 @@ section{padding:100px 24px}
         </div>
       </div>
       <div class="about-highlights">
-        <div class="highlight-card reveal">
-          <div class="highlight-icon">&#9881;</div>
-          <div class="highlight-title">Architecture</div>
-          <div class="highlight-desc">Microservices, DDD, event-driven systems at enterprise scale</div>
-        </div>
-        <div class="highlight-card reveal">
-          <div class="highlight-icon">&#9733;</div>
-          <div class="highlight-title">AI Innovation</div>
-          <div class="highlight-desc">Agentic AI, LLMs, RAG, autonomous agents in production</div>
-        </div>
-        <div class="highlight-card reveal">
-          <div class="highlight-icon">&#9879;</div>
-          <div class="highlight-title">Leadership</div>
-          <div class="highlight-desc">Cross-functional teams, stakeholder alignment, delivery excellence</div>
-        </div>
-        <div class="highlight-card reveal">
-          <div class="highlight-icon">&#9764;</div>
-          <div class="highlight-title">Healthcare</div>
-          <div class="highlight-desc">FHIR R4, SMART on FHIR, EMR interoperability, clinical AI</div>
-        </div>
+        <div class="highlight-card reveal"><div class="highlight-icon">&#9881;</div><div class="highlight-title">Architecture</div><div class="highlight-desc">Microservices, DDD, event-driven systems at enterprise scale</div></div>
+        <div class="highlight-card reveal"><div class="highlight-icon">&#9733;</div><div class="highlight-title">AI Innovation</div><div class="highlight-desc">Agentic AI, LLMs, RAG, autonomous agents in production</div></div>
+        <div class="highlight-card reveal"><div class="highlight-icon">&#9879;</div><div class="highlight-title">Leadership</div><div class="highlight-desc">Cross-functional teams, stakeholder alignment, delivery excellence</div></div>
+        <div class="highlight-card reveal"><div class="highlight-icon">&#9764;</div><div class="highlight-title">Healthcare</div><div class="highlight-desc">FHIR R4, SMART on FHIR, EMR interoperability, clinical AI</div></div>
       </div>
     </div>
   </div>
@@ -256,48 +283,13 @@ section{padding:100px 24px}
     <h2 class="section-title reveal">Technical Skills</h2>
     <p class="section-subtitle reveal">Core competencies spanning backend architecture, AI/ML, cloud infrastructure, and engineering leadership.</p>
     <div class="skills-grid">
-      <div class="skill-category reveal">
-        <div class="skill-category-title">Languages &amp; Frameworks</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Java</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring MVC</span><span class="skill-tag">REST APIs</span><span class="skill-tag">AngularJS</span><span class="skill-tag">JavaFX</span>
-        </div>
-      </div>
-      <div class="skill-category reveal">
-        <div class="skill-category-title">AI &amp; GenAI</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Agentic AI</span><span class="skill-tag">LLMs</span><span class="skill-tag">RAG</span><span class="skill-tag">MCP</span><span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">AI Agents</span>
-        </div>
-      </div>
-      <div class="skill-category reveal">
-        <div class="skill-category-title">Data &amp; Messaging</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Kafka</span><span class="skill-tag">Redis</span><span class="skill-tag">Elasticsearch</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Cassandra</span><span class="skill-tag">Oracle</span><span class="skill-tag">MySQL</span>
-        </div>
-      </div>
-      <div class="skill-category reveal">
-        <div class="skill-category-title">Cloud &amp; DevOps</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Azure</span><span class="skill-tag">Docker</span><span class="skill-tag">CI/CD</span>
-        </div>
-      </div>
-      <div class="skill-category reveal">
-        <div class="skill-category-title">Architecture</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Microservices</span><span class="skill-tag">Event-Driven</span><span class="skill-tag">DDD</span><span class="skill-tag">Distributed Systems</span><span class="skill-tag">Enterprise Integration</span>
-        </div>
-      </div>
-      <div class="skill-category reveal">
-        <div class="skill-category-title">Healthcare &amp; Security</div>
-        <div class="skill-tags">
-          <span class="skill-tag">FHIR R4</span><span class="skill-tag">SMART on FHIR</span><span class="skill-tag">EMR Integration</span><span class="skill-tag">Keycloak</span><span class="skill-tag">RBAC</span><span class="skill-tag">OAuth 2.0</span>
-        </div>
-      </div>
-      <div class="skill-category reveal">
-        <div class="skill-category-title">Leadership</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Engineering Management</span><span class="skill-tag">Stakeholder Management</span><span class="skill-tag">Architecture Governance</span><span class="skill-tag">Cost Optimization</span><span class="skill-tag">Agile/Scrum</span>
-        </div>
-      </div>
+      <div class="skill-category reveal"><div class="skill-category-title">Languages &amp; Frameworks</div><div class="skill-tags"><span class="skill-tag">Java</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring MVC</span><span class="skill-tag">REST APIs</span><span class="skill-tag">AngularJS</span><span class="skill-tag">JavaFX</span></div></div>
+      <div class="skill-category reveal"><div class="skill-category-title">AI &amp; GenAI</div><div class="skill-tags"><span class="skill-tag">Agentic AI</span><span class="skill-tag">LLMs</span><span class="skill-tag">RAG</span><span class="skill-tag">MCP</span><span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">AI Agents</span></div></div>
+      <div class="skill-category reveal"><div class="skill-category-title">Data &amp; Messaging</div><div class="skill-tags"><span class="skill-tag">Kafka</span><span class="skill-tag">Redis</span><span class="skill-tag">Elasticsearch</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Cassandra</span><span class="skill-tag">Oracle</span><span class="skill-tag">MySQL</span></div></div>
+      <div class="skill-category reveal"><div class="skill-category-title">Cloud &amp; DevOps</div><div class="skill-tags"><span class="skill-tag">Azure</span><span class="skill-tag">Docker</span><span class="skill-tag">CI/CD</span></div></div>
+      <div class="skill-category reveal"><div class="skill-category-title">Architecture</div><div class="skill-tags"><span class="skill-tag">Microservices</span><span class="skill-tag">Event-Driven</span><span class="skill-tag">DDD</span><span class="skill-tag">Distributed Systems</span><span class="skill-tag">Enterprise Integration</span></div></div>
+      <div class="skill-category reveal"><div class="skill-category-title">Healthcare &amp; Security</div><div class="skill-tags"><span class="skill-tag">FHIR R4</span><span class="skill-tag">SMART on FHIR</span><span class="skill-tag">EMR Integration</span><span class="skill-tag">Keycloak</span><span class="skill-tag">RBAC</span><span class="skill-tag">OAuth 2.0</span></div></div>
+      <div class="skill-category reveal"><div class="skill-category-title">Leadership</div><div class="skill-tags"><span class="skill-tag">Engineering Management</span><span class="skill-tag">Stakeholder Management</span><span class="skill-tag">Architecture Governance</span><span class="skill-tag">Cost Optimization</span><span class="skill-tag">Agile/Scrum</span></div></div>
     </div>
   </div>
 </section>
@@ -308,132 +300,14 @@ section{padding:100px 24px}
     <div class="section-label reveal">Career</div>
     <h2 class="section-title reveal">Experience</h2>
     <p class="section-subtitle reveal">A track record of progressive technical leadership across global organizations.</p>
-
     <div class="timeline">
-      <!-- M42 -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header">
-          <span class="timeline-role">Technical Lead</span>
-          <span class="timeline-company">M42</span>
-        </div>
-        <div class="timeline-meta">Abu Dhabi &middot; Nov 2024 &ndash; Present</div>
-        <div class="timeline-desc">Own architecture, technical strategy, and delivery for the Clinical AI Assistant Platform serving healthcare providers and patients across the M42 ecosystem.</div>
-        <ul class="timeline-bullets">
-          <li>Lead multidisciplinary engineering team — technical direction, architectural governance, mentoring</li>
-          <li>Built AI-powered Hospital Appointment Agent automating booking via Agentic AI</li>
-          <li>Integrated multiple EMR systems using FHIR R4 and SMART on FHIR</li>
-          <li>Drive enterprise Agentic AI adoption with intelligent workflows and autonomous agents</li>
-        </ul>
-        <div class="timeline-project">
-          <div class="timeline-project-title">Project Apollo</div>
-          <div class="timeline-project-desc">Conceived and co-led an internal AI Engineering Productivity Platform — an ecosystem of AI agents, developer tools, and automation frameworks accelerating software delivery across the SDLC.</div>
-        </div>
-        <div class="timeline-tags">
-          <span class="timeline-tag">Java</span><span class="timeline-tag">Spring Boot</span><span class="timeline-tag">MongoDB</span><span class="timeline-tag">RAG</span><span class="timeline-tag">MCP</span><span class="timeline-tag">LLMs</span><span class="timeline-tag">Azure</span><span class="timeline-tag">FHIR R4</span>
-        </div>
-      </div>
-
-      <!-- Lumi -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header">
-          <span class="timeline-role">Manager, Backend Engineering</span>
-          <span class="timeline-company">Lumi Rental (Seera Group)</span>
-        </div>
-        <div class="timeline-meta">Dubai &middot; Apr 2022 &ndash; Oct 2024</div>
-        <div class="timeline-desc">Led architecture, engineering delivery, and technical roadmap execution for car rental, leasing, and vehicle sales platforms.</div>
-        <ul class="timeline-bullets">
-          <li>Designed scalable microservices and event-driven systems supporting rapid business growth</li>
-          <li>Led architecture reviews, sprint planning, and release execution across teams</li>
-          <li>Optimized cloud and infrastructure costs while maintaining SLA targets</li>
-          <li>Mentored engineers and technical leads across multiple product streams</li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="timeline-tag">Spring Boot</span><span class="timeline-tag">Kafka</span><span class="timeline-tag">Redis</span><span class="timeline-tag">Docker</span><span class="timeline-tag">Keycloak</span>
-        </div>
-      </div>
-
-      <!-- Emaratech -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header">
-          <span class="timeline-role">Senior Software Engineer</span>
-          <span class="timeline-company">Emaratech</span>
-        </div>
-        <div class="timeline-meta">Dubai &middot; Oct 2019 &ndash; Apr 2022</div>
-        <div class="timeline-desc">Modernized immigration systems by decomposing monolithic applications into microservices architecture.</div>
-        <ul class="timeline-bullets">
-          <li>Architected Profile Microservice using DDD, event-driven design, and Kafka</li>
-          <li>Delivered RESTful APIs and automated test suites for robust integration</li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="timeline-tag">DDD</span><span class="timeline-tag">Kafka</span><span class="timeline-tag">Microservices</span>
-        </div>
-      </div>
-
-      <!-- Automation Anywhere -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header">
-          <span class="timeline-role">Senior Software Engineer</span>
-          <span class="timeline-company">Automation Anywhere</span>
-        </div>
-        <div class="timeline-meta">India &middot; Dec 2016 &ndash; Sep 2019</div>
-        <div class="timeline-desc">Core contributor to "Control Room," the enterprise bot management platform.</div>
-        <ul class="timeline-bullets">
-          <li>Developed scalable REST APIs and integrated RBAC for fine-grained access control</li>
-          <li>Applied TDD with JUnit and Mockito for high code quality</li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="timeline-tag">REST APIs</span><span class="timeline-tag">RBAC</span><span class="timeline-tag">TDD</span>
-        </div>
-      </div>
-
-      <!-- eClinicalWorks -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header">
-          <span class="timeline-role">Software Developer</span>
-          <span class="timeline-company">eClinicalWorks</span>
-        </div>
-        <div class="timeline-meta">India &middot; Dec 2014 &ndash; Dec 2016</div>
-        <div class="timeline-desc">Full-stack developer on healthcare applications using Java, Spring MVC, and AngularJS.</div>
-        <div class="timeline-tags">
-          <span class="timeline-tag">Java</span><span class="timeline-tag">Spring MVC</span><span class="timeline-tag">AngularJS</span>
-        </div>
-      </div>
-
-      <!-- Rolta -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header">
-          <span class="timeline-role">Software Engineer</span>
-          <span class="timeline-company">Rolta India Ltd.</span>
-        </div>
-        <div class="timeline-meta">India &middot; Apr 2014 &ndash; Nov 2014</div>
-        <div class="timeline-desc">Developed battlefield management and situational awareness tools for defense using GIS and JavaFX.</div>
-        <div class="timeline-tags">
-          <span class="timeline-tag">GIS</span><span class="timeline-tag">JavaFX</span>
-        </div>
-      </div>
-
-      <!-- Mphasis -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-header">
-          <span class="timeline-role">Software Engineer</span>
-          <span class="timeline-company">Mphasis (HP)</span>
-        </div>
-        <div class="timeline-meta">India &middot; Sep 2011 &ndash; Apr 2014</div>
-        <div class="timeline-desc">Delivered digital asset management systems for a major banking client. Designed workflows, APIs, and custom reporting tools.</div>
-        <ul class="timeline-bullets">
-          <li>Received Employee Summit Award for exceptional delivery and quality</li>
-        </ul>
-        <div class="timeline-tags">
-          <span class="timeline-tag">Java</span><span class="timeline-tag">Spring</span>
-        </div>
-      </div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-header"><span class="timeline-role">Technical Lead</span><span class="timeline-company">M42</span></div><div class="timeline-meta">Abu Dhabi &middot; Nov 2024 &ndash; Present</div><div class="timeline-desc">Own architecture, technical strategy, and delivery for the Clinical AI Assistant Platform serving healthcare providers and patients across the M42 ecosystem.</div><ul class="timeline-bullets"><li>Lead multidisciplinary engineering team — technical direction, architectural governance, mentoring</li><li>Built AI-powered Hospital Appointment Agent automating booking via Agentic AI</li><li>Integrated multiple EMR systems using FHIR R4 and SMART on FHIR</li><li>Drive enterprise Agentic AI adoption with intelligent workflows and autonomous agents</li></ul><div class="timeline-project"><div class="timeline-project-title">Project Apollo</div><div class="timeline-project-desc">Conceived and co-led an internal AI Engineering Productivity Platform — an ecosystem of AI agents, developer tools, and automation frameworks accelerating software delivery across the SDLC.</div></div><div class="timeline-tags"><span class="timeline-tag">Java</span><span class="timeline-tag">Spring Boot</span><span class="timeline-tag">MongoDB</span><span class="timeline-tag">RAG</span><span class="timeline-tag">MCP</span><span class="timeline-tag">LLMs</span><span class="timeline-tag">Azure</span><span class="timeline-tag">FHIR R4</span></div></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-header"><span class="timeline-role">Manager, Backend Engineering</span><span class="timeline-company">Lumi Rental (Seera Group)</span></div><div class="timeline-meta">Dubai &middot; Apr 2022 &ndash; Oct 2024</div><div class="timeline-desc">Led architecture, engineering delivery, and technical roadmap execution for car rental, leasing, and vehicle sales platforms.</div><ul class="timeline-bullets"><li>Designed scalable microservices and event-driven systems supporting rapid business growth</li><li>Led architecture reviews, sprint planning, and release execution across teams</li><li>Optimized cloud and infrastructure costs while maintaining SLA targets</li><li>Mentored engineers and technical leads across multiple product streams</li></ul><div class="timeline-tags"><span class="timeline-tag">Spring Boot</span><span class="timeline-tag">Kafka</span><span class="timeline-tag">Redis</span><span class="timeline-tag">Docker</span><span class="timeline-tag">Keycloak</span></div></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-header"><span class="timeline-role">Senior Software Engineer</span><span class="timeline-company">Emaratech</span></div><div class="timeline-meta">Dubai &middot; Oct 2019 &ndash; Apr 2022</div><div class="timeline-desc">Modernized immigration systems by decomposing monolithic applications into microservices architecture.</div><ul class="timeline-bullets"><li>Architected Profile Microservice using DDD, event-driven design, and Kafka</li><li>Delivered RESTful APIs and automated test suites for robust integration</li></ul><div class="timeline-tags"><span class="timeline-tag">DDD</span><span class="timeline-tag">Kafka</span><span class="timeline-tag">Microservices</span></div></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-header"><span class="timeline-role">Senior Software Engineer</span><span class="timeline-company">Automation Anywhere</span></div><div class="timeline-meta">India &middot; Dec 2016 &ndash; Sep 2019</div><div class="timeline-desc">Core contributor to "Control Room," the enterprise bot management platform.</div><ul class="timeline-bullets"><li>Developed scalable REST APIs and integrated RBAC for fine-grained access control</li><li>Applied TDD with JUnit and Mockito for high code quality</li></ul><div class="timeline-tags"><span class="timeline-tag">REST APIs</span><span class="timeline-tag">RBAC</span><span class="timeline-tag">TDD</span></div></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-header"><span class="timeline-role">Software Developer</span><span class="timeline-company">eClinicalWorks</span></div><div class="timeline-meta">India &middot; Dec 2014 &ndash; Dec 2016</div><div class="timeline-desc">Full-stack developer on healthcare applications using Java, Spring MVC, and AngularJS.</div><div class="timeline-tags"><span class="timeline-tag">Java</span><span class="timeline-tag">Spring MVC</span><span class="timeline-tag">AngularJS</span></div></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-header"><span class="timeline-role">Software Engineer</span><span class="timeline-company">Rolta India Ltd.</span></div><div class="timeline-meta">India &middot; Apr 2014 &ndash; Nov 2014</div><div class="timeline-desc">Developed battlefield management and situational awareness tools for defense using GIS and JavaFX.</div><div class="timeline-tags"><span class="timeline-tag">GIS</span><span class="timeline-tag">JavaFX</span></div></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-header"><span class="timeline-role">Software Engineer</span><span class="timeline-company">Mphasis (HP)</span></div><div class="timeline-meta">India &middot; Sep 2011 &ndash; Apr 2014</div><div class="timeline-desc">Delivered digital asset management systems for a major banking client. Designed workflows, APIs, and custom reporting tools.</div><ul class="timeline-bullets"><li>Received Employee Summit Award for exceptional delivery and quality</li></ul><div class="timeline-tags"><span class="timeline-tag">Java</span><span class="timeline-tag">Spring</span></div></div>
     </div>
   </div>
 </section>
@@ -445,30 +319,15 @@ section{padding:100px 24px}
     <h2 class="section-title reveal">Certifications</h2>
     <p class="section-subtitle reveal">Continuous learning across AI, cloud, and enterprise platforms.</p>
     <div class="certs-grid">
-      <div class="cert-card reveal">
-        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-        <div><div class="cert-name">AI Agents Using RAG and LangChain</div><div class="cert-issuer">Coursera (IBM)</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-        <div><div class="cert-name">Agentic AI Architecture in Python</div><div class="cert-issuer">Professional Certification</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-        <div><div class="cert-name">Reactive Architecture</div><div class="cert-issuer">CognitiveClass.ai (IBM)</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-        <div><div class="cert-name">MongoDB for Developers (M101P)</div><div class="cert-issuer">MongoDB University</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-        <div><div class="cert-name">IBM Certified Associate Developer</div><div class="cert-issuer">WebSphere RAD V6.0</div></div>
-      </div>
-      <div class="cert-card reveal">
-        <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-        <div><div class="cert-name">Java &amp; J2EE Certified</div><div class="cert-issuer">Infinite Skills</div></div>
-      </div>
+      <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name"><a href="https://www.coursera.org/account/accomplishments/verify/TZRGZ6LVL253">Fundamentals of AI Agents Using RAG and LangChain</a></div><div class="cert-issuer">Coursera (IBM)</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name"><a href="https://www.coursera.org/account/accomplishments/verify/KIYT2KTQQ2UN">Agentic AI Architecture in Python</a></div><div class="cert-issuer">Coursera (Vanderbilt University)</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name">Reactive Architecture</div><div class="cert-issuer">CognitiveClass.ai (IBM)</div></div></div>
+	  <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name"><a href="https://www.coursera.org/account/accomplishments/verify/0T10V52LM6G6">Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI</a></div><div class="cert-issuer">Coursera (IBM)</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name"><a href="https://verify.skilljar.com/c/n75jggvuigud">Introduction to subagents</a></div><div class="cert-issuer">Anthropic</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name"><a href="https://verify.skilljar.com/c/ajgsjwc83z2e">Introduction  to agentskills</a></div><div class="cert-issuer">Anthropic</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name">MongoDB for Developers (M101P)</div><div class="cert-issuer">MongoDB University</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name">IBM Certified Associate Developer</div><div class="cert-issuer">WebSphere RAD V6.0</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="cert-name">Java &amp; J2EE Certified</div><div class="cert-issuer">Infinite Skills</div></div></div>
     </div>
   </div>
 </section>
@@ -480,105 +339,78 @@ section{padding:100px 24px}
     <h2 class="section-title reveal">Get In Touch</h2>
     <p class="section-subtitle reveal" style="margin-left:auto;margin-right:auto">Open to discussing technical leadership opportunities, architecture consulting, and AI innovation partnerships.</p>
     <div class="contact-links reveal">
-      <a href="mailto:[your-email]" class="contact-link">
-        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
-        [Your Email]
-      </a>
-      <a href="[linkedin-url]" class="contact-link" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <a href="tel:[your-phone]" class="contact-link">
-        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        [Your Phone]
-      </a>
+      <a href="mailto:jahiruddin.saiyed.mail@gmail.com" class="contact-link"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>jahiruddin.saiyed.mail@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jahiruddinsaiyed/" class="contact-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      <a href="tel:+971585710234" class="contact-link"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+971585710234</a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <p>&copy; 2025 [Your Name]. All rights reserved.</p>
-</footer>
+<footer class="footer"><p>&copy; 2025 Jahiruddin Saiyed. All rights reserved.</p></footer>
 
 <script>
-// Particle canvas
+// ── Theme toggle ──
 (function(){
+  const toggle=document.getElementById('themeToggle');
+  const saved=localStorage.getItem('theme');
+  if(saved){document.documentElement.dataset.theme=saved;updateIcon(saved)}
+  toggle.addEventListener('click',()=>{
+    const current=document.documentElement.dataset.theme;
+    const next=current==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    localStorage.setItem('theme',next);
+    updateIcon(next);
+    reinitParticles();
+  });
+  function updateIcon(t){toggle.innerHTML=t==='dark'?'&#9788;':'&#9790;';toggle.title=t==='dark'?'Switch to light mode':'Switch to dark mode'}
+})();
+
+// ── Particle canvas ──
+let particleAnimId;
+function reinitParticles(){
+  cancelAnimationFrame(particleAnimId);
+  initParticles();
+}
+function initParticles(){
   const canvas=document.getElementById('heroCanvas');
   const ctx=canvas.getContext('2d');
   let particles=[];
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight}
-  window.addEventListener('resize',resize);resize();
-
+  window.removeEventListener('resize',resize);window.addEventListener('resize',resize);resize();
   class Particle{
     constructor(){this.reset()}
-    reset(){
-      this.x=Math.random()*canvas.width;
-      this.y=Math.random()*canvas.height;
-      this.size=Math.random()*2+0.5;
-      this.speedX=(Math.random()-0.5)*0.3;
-      this.speedY=(Math.random()-0.5)*0.3;
-      this.opacity=Math.random()*0.5+0.1;
-    }
-    update(){
-      this.x+=this.speedX;this.y+=this.speedY;
-      if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset();
-    }
-    draw(){
-      ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
-      ctx.fillStyle=`rgba(251,191,36,${this.opacity})`;ctx.fill();
-    }
+    reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*2+0.5;this.speedX=(Math.random()-0.5)*0.3;this.speedY=(Math.random()-0.5)*0.3;this.opacity=Math.random()*0.5+0.1}
+    update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset()}
+    draw(){const c=getComputedStyle(document.documentElement).getPropertyValue('--particle-color').trim();ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=`rgba(${c},${this.opacity})`;ctx.fill()}
   }
-
   if(!reducedMotion){
     for(let i=0;i<80;i++)particles.push(new Particle());
-    function animate(){
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-      particles.forEach(p=>{p.update();p.draw()});
-      requestAnimationFrame(animate);
-    }
+    function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});particleAnimId=requestAnimationFrame(animate)}
     animate();
   }
-})();
+}
+initParticles();
 
-// Typing effect
+// ── Typing effect ──
 (function(){
   const words=['AI Platforms','Microservices','Distributed Systems','Healthcare Tech','Enterprise Solutions'];
   const el=document.getElementById('typingText');
   let wordIdx=0,charIdx=0,deleting=false;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=words[0];return}
-  function type(){
-    const word=words[wordIdx];
-    el.textContent=deleting?word.substring(0,charIdx--):word.substring(0,charIdx++);
-    if(!deleting&&charIdx>word.length){setTimeout(()=>{deleting=true;type()},2000);return}
-    if(deleting&&charIdx<0){deleting=false;wordIdx=(wordIdx+1)%words.length;setTimeout(type,500);return}
-    setTimeout(type,deleting?40:80);
-  }
+  function type(){const word=words[wordIdx];el.textContent=deleting?word.substring(0,charIdx--):word.substring(0,charIdx++);if(!deleting&&charIdx>word.length){setTimeout(()=>{deleting=true;type()},2000);return}if(deleting&&charIdx<0){deleting=false;wordIdx=(wordIdx+1)%words.length;setTimeout(type,500);return}setTimeout(type,deleting?40:80)}
   type();
 })();
 
-// Scroll reveal
-(function(){
-  const observer=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
-  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-})();
+// ── Scroll reveal ──
+(function(){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))})();
 
-// Nav scroll
-window.addEventListener('scroll',()=>{
-  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
-});
+// ── Nav scroll ──
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50)});
 
-// Mobile menu
-document.getElementById('navToggle').addEventListener('click',()=>{
-  document.getElementById('navLinks').classList.toggle('open');
-});
-document.querySelectorAll('.nav-links a').forEach(a=>{
-  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
-});
+// ── Mobile menu ──
+document.getElementById('navToggle').addEventListener('click',()=>{document.getElementById('navLinks').classList.toggle('open')});
+document.querySelectorAll('.nav-links a').forEach(a=>{a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'))});
 </script>
 </body>
 </html>
